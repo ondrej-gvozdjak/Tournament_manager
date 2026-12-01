@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Tournament_manager.ViewModels"
+             x:Class="Tournament_manager.Views.RegistrationView"
+             Title="Tournament Setup">
+    
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            <HorizontalStackLayout HorizontalOptions="End">
+                <Button
+                    Text="Load"
+                    FontSize="12"
+                    Padding="8,6"
+                    CornerRadius="8"
+                    Command="{Binding LoadCommand}" />
+            </HorizontalStackLayout>
+
+            <!-- Title -->
+            <Label 
+                Text="Tournament Configuration"
+                FontSize="28"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center"
+                Margin="0,10,0,20" />
+
+            <!-- Tournament Type Section -->
+            <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Label 
+                    Text="Tournament Type"
+                    FontSize="18"
+                    HorizontalTextAlignment="Center"
+                    FontAttributes="Bold" />
+                
+                <RadioButton 
+                    Content="Single Elimination Knockout"
+                    Value="SingleElimination"
+                    GroupName="TournamentType"
+                    IsChecked="{Binding IsKnockout}"
+                    HorizontalOptions="Start"
+                    FontSize="16" />
+                
+                <RadioButton 
+                    Content="Round Robin"
+                    Value="RoundRobin"
+                    GroupName="TournamentType"
+                    IsChecked="{Binding IsRoundRobin}"
+                    HorizontalOptions="Start"
+                    FontSize="16" />
+            </VerticalStackLayout>
+
+            <!-- Number of Teams Section -->
+            <VerticalStackLayout Spacing="10">
+                <Label 
+                    x:Name="TeamsLabel"
+                    Text="{Binding NumberOfTeams, StringFormat='Number of Teams: {0}'}"
+                    FontSize="16"
+                    HorizontalTextAlignment="Center"
+                    FontAttributes="Bold" />
+
+                <Stepper 
+                    x:Name="TeamsStepper"
+                    Minimum="2"
+                    Maximum="16"
+                    Increment="1"
+                    Value="{Binding NumberOfTeams}"
+                    HorizontalOptions="Center"
+                    Margin="0,10,0,10" />
+
+            </VerticalStackLayout>
+
+            <!-- Round Robin Rounds per Team Section -->
+            <VerticalStackLayout 
+                Spacing="10"
+                IsVisible="{Binding IsRoundRobin}">
+                <Label 
+                    Text="{Binding RoundRobinRoundsPerTeam, StringFormat='Games Against Each Opponent: {0}'}"
+                    FontSize="16"
+                    HorizontalTextAlignment="Center"
+                    FontAttributes="Bold" />
+
+                <Stepper 
+                    Minimum="1"
+                    Maximum="10"
+                    Increment="1"
+                    Value="{Binding RoundRobinRoundsPerTeam}"
+                    HorizontalOptions="Center"
+                    Margin="0,10,0,10" />
+
+            </VerticalStackLayout>
+
+            <!-- Action Buttons -->
+            <VerticalStackLayout Spacing="10" Margin="0,30,0,0">
+                <Button 
+                    Text="Next"
+                    FontSize="16"
+                    Padding="10,15"
+                    CornerRadius="8"
+                    Command="{Binding NextCommand}" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

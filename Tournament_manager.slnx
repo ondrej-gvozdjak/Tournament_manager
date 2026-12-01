@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Tournament_manager.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

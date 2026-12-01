@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Tournament_manager.ViewModels"
+             x:Class="Tournament_manager.Views.TeamRegistrationView"
+             Title="Team Names"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            <HorizontalStackLayout HorizontalOptions="End">
+                <Button
+                    Text="Load"
+                    Command="{Binding LoadCommand}"
+                    FontSize="12"
+                    Padding="8,6"
+                    CornerRadius="8" />
+            </HorizontalStackLayout>
+
+            <Label 
+                Text="Enter Team Names"
+                FontSize="24"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center"
+                TextColor="#007ACC" />
+
+            <CollectionView ItemsSource="{Binding Teams}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="4" Margin="0,5" CornerRadius="8" BackgroundColor="White" BorderColor="#E0E0E0" HasShadow="True">
+                            <Entry 
+                                Text="{Binding Name}" 
+                                Placeholder="Enter team name..."
+                                PlaceholderColor="#999999"
+                                TextColor="#333333"
+                                BackgroundColor="White"
+                                FontSize="14" />
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button 
+                Text="Start Tournament"
+                Command="{Binding StartCommand}"
+                FontSize="16"
+                Padding="10,15"
+                CornerRadius="8"
+                Margin="0,20,0,0"
+                BackgroundColor="#007ACC"
+                TextColor="White"
+                FontAttributes="Bold" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

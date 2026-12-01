@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:Tournament_manager.Views"
+             x:Class="Tournament_manager.Views.RoundRobinView"
+             Title="Tournament">
+
+    <ContentPage.Resources>
+        <Color x:Key="SurfaceColor">White</Color>
+        <Color x:Key="SurfaceBorderColor">#D9D9D9</Color>
+        <Color x:Key="MutedTextColor">#666666</Color>
+        <Color x:Key="AccentColor">#007ACC</Color>
+        <Color x:Key="HeaderTextColor">#1976D2</Color>
+        <Color x:Key="SubtleBackgroundColor">#F5F5F5</Color>
+
+        <Style x:Key="SectionTitleLabelStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="{StaticResource HeaderTextColor}" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+
+        <Style x:Key="CardFrameStyle" TargetType="Frame">
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="BackgroundColor" Value="{StaticResource SurfaceColor}" />
+            <Setter Property="BorderColor" Value="{StaticResource SurfaceBorderColor}" />
+            <Setter Property="HasShadow" Value="True" />
+        </Style>
+
+        <Style x:Key="TableHeaderLabelStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="#333333" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="TableCellLabelStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextColor" Value="#333333" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*">
+        <VerticalStackLayout Grid.Row="0" Margin="20,16,20,8" Spacing="10">
+            <HorizontalStackLayout Spacing="8" HorizontalOptions="End">
+            <Button Text="Save"
+                Command="{Binding SaveCommand}"
+                FontSize="12"
+                Padding="10,6"
+                CornerRadius="8" />
+            <Button Text="Save As"
+                Command="{Binding SaveAsCommand}"
+                FontSize="12"
+                Padding="10,6"
+                CornerRadius="8" />
+            <Button Text="Load"
+                Command="{Binding LoadCommand}"
+                FontSize="12"
+                Padding="10,6"
+                CornerRadius="8" />
+            </HorizontalStackLayout>
+
+            <Frame IsVisible="{Binding IsTournamentWinnerVisible}"
+               Padding="16"
+               CornerRadius="14"
+               BackgroundColor="#FFF3CD"
+               BorderColor="#D39E00"
+               HasShadow="True">
+            <Label Text="{Binding TournamentWinnerMessage}"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#8A5A00"
+                   HorizontalTextAlignment="Center" />
+            </Frame>
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" Margin="20">
+            <ScrollView Orientation="Vertical">
+                <Grid ColumnDefinitions="*,Auto"
+                      RowDefinitions="Auto,*"
+                      ColumnSpacing="16"
+                      RowSpacing="14">
+                    <!-- Top: standings + unplayed counter -->
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="8">
+                        <Label Text="Standings" Style="{StaticResource SectionTitleLabelStyle}" />
+
+                        <HorizontalStackLayout Spacing="16">
+                            <ScrollView Orientation="Horizontal">
+                                <Frame Style="{StaticResource CardFrameStyle}" HorizontalOptions="Start">
+                                    <Grid RowDefinitions="Auto,Auto,*" ColumnSpacing="8" RowSpacing="8">
+                                    <Grid Grid.Row="0"
+                                          ColumnDefinitions="150,40,40,40,40,40,40,40,40"
+                                          ColumnSpacing="10">
+                                        <Label Grid.Column="0" Text="Team" Style="{StaticResource TableHeaderLabelStyle}" />
+                                        <Label Grid.Column="1" Text="GP" Style="{StaticResource TableHeaderLabelStyle}" HorizontalTextAlignment="Center" />
+                                        <Label Grid.Column="2" Text="W" Style="{StaticResource TableHeaderLabelStyle}" HorizontalTextAlignment="Center" />
+                                        <Label Grid.Column="3" Text="D" Style="{StaticResource TableHeaderLabelStyle}" HorizontalTextAlignment="Center" />
+                                        <Label Grid.Column="4" Text="L" Style="{StaticResource TableHeaderLabelStyle}" HorizontalTextAlignment="Center" />
+                                        <Label Grid.Column="5" Text="Pts" Style="{StaticResource TableHeaderLabelStyle}" HorizontalTextAlignment="Center" />
+                                        <Label Grid.Column="6" Text="GF" Style="{StaticResource TableHeaderLabelStyle}" HorizontalTextAlignment="Center" />
+                                        <Label Grid.Column="7" Text="GA" Style="{StaticResource TableHeaderLabelStyle}" HorizontalTextAlignment="Center" />
+                                        <Label Grid.Column="8" Text="+/-" Style="{StaticResource TableHeaderLabelStyle}" HorizontalTextAlignment="Center" />
+                                    </Grid>
+
+                                    <BoxView Grid.Row="1" HeightRequest="1" BackgroundColor="{StaticResource SurfaceBorderColor}" />
+
+                                    <VerticalStackLayout Grid.Row="2"
+                                                         Spacing="0"
+                                                         BindableLayout.ItemsSource="{Binding RoundRobinTable}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid ColumnDefinitions="150,40,40,40,40,40,40,40,40"
+                                                      ColumnSpacing="10"
+                                                      Padding="0,6">
+                                                    <Label Grid.Column="0" Text="{Binding TeamName}" Style="{StaticResource TableCellLabelStyle}" LineBreakMode="TailTruncation" />
+                                                    <Label Grid.Column="1" Text="{Binding GamesPlayed}" Style="{StaticResource TableCellLabelStyle}" HorizontalTextAlignment="Center" />
+                                                    <Label Grid.Column="2" Text="{Binding Wins}" Style="{StaticResource TableCellLabelStyle}" HorizontalTextAlignment="Center" />
+                                                    <Label Grid.Column="3" Text="{Binding Draws}" Style="{StaticResource TableCellLabelStyle}" HorizontalTextAlignment="Center" />
+                                                    <Label Grid.Column="4" Text="{Binding Losses}" Style="{StaticResource TableCellLabelStyle}" HorizontalTextAlignment="Center" />
+                                                    <Label Grid.Column="5" Text="{Binding Points}" Style="{StaticResource TableCellLabelStyle}" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                                                    <Label Grid.Column="6" Text="{Binding GoalsFor}" Style="{StaticResource TableCellLabelStyle}" HorizontalTextAlignment="Center" />
+                                                    <Label Grid.Column="7" Text="{Binding GoalsAgainst}" Style="{StaticResource TableCellLabelStyle}" HorizontalTextAlignment="Center" />
+                                                    <Label Grid.Column="8" Text="{Binding GoalDifference}" Style="{StaticResource TableCellLabelStyle}" HorizontalTextAlignment="Center" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Frame>
+                        </ScrollView>
+
+                        <!-- Unplayed Counter next to Standings -->
+                        <VerticalStackLayout Spacing="10" VerticalOptions="Start">
+                            <Frame Style="{StaticResource CardFrameStyle}" Padding="12">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="Unplayed"
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource MutedTextColor}"
+                                           HorizontalTextAlignment="Center" />
+                                    <Label Text="{Binding RoundRobinUnplayedGames}"
+                                           FontSize="28"
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource AccentColor}"
+                                           HorizontalTextAlignment="Center" />
+                                    <Label Text="{Binding RoundRobinTotalGames, StringFormat='of {0} games'}"
+                                           FontSize="12"
+                                           TextColor="{StaticResource MutedTextColor}"
+                                           HorizontalTextAlignment="Center" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+
+                    <!-- Bottom: schedule -->
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Padding="0,0,0,100" Spacing="10">
+                        <Label Text="Schedule" Style="{StaticResource SectionTitleLabelStyle}" />
+
+                        <VerticalStackLayout Spacing="8"
+                                             BindableLayout.ItemsSource="{Binding RoundRobinRounds}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <VerticalStackLayout Spacing="8" Margin="0,6,0,0">
+                                        <Label Text="{Binding Title}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource HeaderTextColor}"
+                                               Margin="0,10,0,0" />
+
+                                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Matches}">
+                                            <BindableLayout.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Frame Style="{StaticResource CardFrameStyle}" Padding="10" Margin="0,0,0,6">
+                                                        <Frame.GestureRecognizers>
+                                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RoundRobinMatchTapCommand}"
+                                                                                  CommandParameter="{Binding .}" />
+                                                        </Frame.GestureRecognizers>
+
+                                                        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto,*" RowSpacing="6" ColumnSpacing="8">
+                                                            <Label Grid.Row="0" Grid.Column="0"
+                                                                   Text="{Binding TopTeam}"
+                                                                   TextColor="#333333"
+                                                                   FontSize="14"
+                                                                   FontAttributes="Bold"
+                                                                   HorizontalTextAlignment="End" />
+                                                            <Label Grid.Row="0" Grid.Column="1"
+                                                                   Text="vs"
+                                                                   FontSize="12"
+                                                                   TextColor="#999999"
+                                                                   HorizontalTextAlignment="Center"
+                                                                   VerticalTextAlignment="Center" />
+                                                            <Label Grid.Row="0" Grid.Column="2"
+                                                                   Text="{Binding BottomTeam}"
+                                                                   TextColor="#333333"
+                                                                   FontSize="14"
+                                                                   FontAttributes="Bold"
+                                                                   HorizontalTextAlignment="Start" />
+
+                                                            <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+                                                                   Text="{Binding ResultText}"
+                                                                   TextColor="{StaticResource AccentColor}"
+                                                                   FontSize="14"
+                                                                   FontAttributes="Bold"
+                                                                   HorizontalTextAlignment="Center" />
+                                                        </Grid>
+
+                                                        <Frame.Triggers>
+                                                            <DataTrigger TargetType="Frame" Binding="{Binding IsFinished}" Value="True">
+                                                                <Setter Property="BorderColor" Value="{StaticResource AccentColor}" />
+                                                                <Setter Property="BackgroundColor" Value="#96F2FF" />
+                                                            </DataTrigger>
+                                                            <DataTrigger TargetType="Frame" Binding="{Binding IsByeMatch}" Value="True">
+                                                                <Setter Property="Opacity" Value="0.55" />
+                                                            </DataTrigger>
+                                                        </Frame.Triggers>
+                                                    </Frame>
+                                                </DataTemplate>
+                                            </BindableLayout.ItemTemplate>
+                                        </VerticalStackLayout>
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Grid>
+            </ScrollView>
+
+          <views:ScoreModalView />
+        </Grid>
+    </Grid>
+</ContentPage>

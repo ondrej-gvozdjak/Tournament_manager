@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tournament_manager.Views.ScoreModalView">
+
+    <!-- Score Input Modal Overlay -->
+    <Grid IsVisible="{Binding IsScoreModalVisible}"
+          BackgroundColor="#CC000000"
+          Padding="20"
+          RowDefinitions="*,Auto">
+
+        <Frame Grid.Row="1"
+               Padding="16"
+               Margin="40,0,40,0"
+               CornerRadius="12"
+               BackgroundColor="White"
+               BorderColor="#007ACC"
+               HasShadow="True">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="Enter Match Score"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="#333333"
+                       HorizontalTextAlignment="Center" />
+
+                <!-- Round/Phase Information -->
+                <Label x:Name="RoundInfoLabel"
+                       Text="{Binding ScoreModalRoundTitle}"
+                       FontSize="12"
+                       TextColor="#666666"
+                       HorizontalTextAlignment="Center" />
+
+                <!-- Team Names Display -->
+                <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="8" Margin="0,8,0,0">
+                    <Label Grid.Column="0"
+                           Text="{Binding SelectedMatch.TopTeam}"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#333333"
+                           HorizontalTextAlignment="End"
+                           VerticalTextAlignment="Center" />
+                    <Label Grid.Column="1"
+                           Text="vs"
+                           FontSize="12"
+                           TextColor="#999999"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center" />
+                    <Label Grid.Column="2"
+                           Text="{Binding SelectedMatch.BottomTeam}"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#333333"
+                           HorizontalTextAlignment="Start"
+                           VerticalTextAlignment="Center" />
+                </Grid>
+
+                <!-- Error Message -->
+                <Label x:Name="ErrorLabel"
+                       Text="{Binding ErrorMessage}"
+                       TextColor="#D32F2F"
+                       FontSize="12"
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center" />
+
+                <!-- Score Inputs -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,8,0,0">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Entry x:Name="TopScoreEntry"
+                               Text="{Binding TopTeamScoreInput}"
+                               Placeholder="Score"
+                               Keyboard="Numeric"
+                               HorizontalTextAlignment="Center"
+                               BackgroundColor="#F5F5F5"
+                               TextColor="#333333"
+                               PlaceholderColor="#999999" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Entry x:Name="BottomScoreEntry"
+                               Text="{Binding BottomTeamScoreInput}"
+                               Placeholder="Score"
+                               Keyboard="Numeric"
+                               HorizontalTextAlignment="Center"
+                               BackgroundColor="#F5F5F5"
+                               TextColor="#333333"
+                               PlaceholderColor="#999999" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Buttons -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,12,0,0">
+                    <Button Grid.Column="0"
+                            Text="Cancel"
+                            BackgroundColor="#E0E0E0"
+                            TextColor="#333333"
+                            FontAttributes="Bold"
+                            Clicked="OnCancelScore" />
+                    <Button Grid.Column="1"
+                            Text="Submit"
+                            BackgroundColor="#007ACC"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            Clicked="OnSubmitScore" />
+                </Grid>
+            </VerticalStackLayout>
+        </Frame>
+    </Grid>
+</ContentView>
